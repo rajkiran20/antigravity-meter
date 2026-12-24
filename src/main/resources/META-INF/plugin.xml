@@ -1,0 +1,36 @@
+<idea-plugin>
+    <id>com.rajkiran20.agymeter</id>
+    <name>Antigravity Meter</name>
+    <vendor url="https://github.com/rajkiran20/antigravity-meter">rajkiran20</vendor>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <statusBarWidgetFactory
+            id="AntigravityMeterStatusBar"
+            implementation="com.rajkiran20.agymeter.ui.QuotaStatusBarWidgetFactory"
+            order="after Position"/>
+
+        <applicationConfigurable
+            parentId="tools"
+            id="com.rajkiran20.agymeter.settings"
+            displayName="Antigravity Meter"
+            instance="com.rajkiran20.agymeter.settings.QuotaSettingsConfigurable"/>
+
+        <notificationGroup
+            id="Antigravity Meter"
+            displayType="BALLOON"
+            isLogByDefault="true"/>
+    </extensions>
+
+    <actions>
+        <action
+            id="com.rajkiran20.agymeter.RefreshQuotaAction"
+            class="com.rajkiran20.agymeter.ui.RefreshQuotaAction"
+            text="Refresh Antigravity Meter"
+            description="Fetch latest Gemini and Claude/OpenAI usage quotas via agy CLI"
+            icon="AllIcons.Actions.Refresh">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
