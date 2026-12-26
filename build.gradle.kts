@@ -1,4 +1,5 @@
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
     id("org.jetbrains.kotlin.jvm") version "2.4.21"
@@ -10,6 +11,11 @@ version = providers.gradleProperty("pluginVersion").get()
 
 kotlin {
     jvmToolchain(21)
+    compilerOptions {
+        // Match bundled Kotlin runtime in oldest supported platform (253 / 2025.3 bundles Kotlin 2.2.20)
+        apiVersion.set(KotlinVersion.KOTLIN_2_2)
+        languageVersion.set(KotlinVersion.KOTLIN_2_2)
+    }
 }
 
 repositories {
@@ -21,17 +27,19 @@ repositories {
 
 dependencies {
     intellijPlatform {
-        val localStudio = providers.gradleProperty("localAndroidStudioPath").orNull?.trim().orEmpty()
-        if (localStudio.isNotEmpty() && file(localStudio).exists()) {
-            local(localStudio)
+        val localIde = providers.gradleProperty("localIdePath").orNull?.trim().orEmpty()
+        if (localIde.isNotEmpty() && file(localIde).exists()) {
+            local(localIde)
         } else {
-            androidStudio(providers.gradleProperty("androidStudioVersion").get())
+            intellijIdea(providers.gradleProperty("intellijPlatformVersion").get())
         }
         testFramework(TestFrameworkType.Platform)
     }
 
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    // Required by IntelliJ 2025.3+ JUnit5TestSessionListener on test classpath
+    testRuntimeOnly("junit:junit:4.13.2")
 }
 
 intellijPlatform {
@@ -40,7 +48,7 @@ intellijPlatform {
         name = providers.gradleProperty("pluginName")
         version = providers.gradleProperty("pluginVersion")
         description = """
-            Monitors Antigravity AI usage quotas directly from the Android Studio status bar (macOS):
+            Monitors Antigravity AI usage quotas directly from the IntelliJ IDEA and Android Studio status bar (macOS):
             <ul>
               <li>Gemini — Remaining 5-hour &amp; Weekly quota bars with IST reset times</li>
               <li>Claude / OpenAI — Remaining 5-hour &amp; Weekly quota bars with IST reset times</li>
@@ -53,6 +61,12 @@ intellijPlatform {
         ideaVersion {
             sinceBuild = providers.gradleProperty("pluginSinceBuild")
             untilBuild = provider { null }
+        }
+    }
+
+    pluginVerification {
+        ides {
+            recommended()
         }
     }
 

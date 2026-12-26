@@ -1,6 +1,6 @@
 # Antigravity Meter
 
-A lightweight **Android Studio / IntelliJ Platform** plugin for macOS that tracks your **Antigravity (Gemini & Claude / OpenAI)** 5-hour and weekly usage quotas directly from the IDE status bar, with reset times displayed in **IST**.
+A lightweight **IntelliJ IDEA / Android Studio** plugin for macOS that tracks your **Antigravity (Gemini & Claude / OpenAI)** 5-hour and weekly usage quotas directly from the IDE status bar, with reset times displayed in **IST**.
 
 <p align="center">
   <img src="docs/screenshot.png" alt="Antigravity Meter Popup and Status Bar Icon" width="380" />
@@ -24,7 +24,7 @@ A lightweight **Android Studio / IntelliJ Platform** plugin for macOS that track
 ## Prerequisites
 
 - **OS:** macOS
-- **IDE:** Android Studio **Rabbit 3 | 2026.2.3 Patch 1** or later (IntelliJ Platform `262+`)
+- **IDE:** IntelliJ IDEA **2025.3+** or Android Studio **2025.3+** (IntelliJ Platform `253+`, tested across `253`, `261`, `262`)
 - **Antigravity CLI (`agy`):** Installed and authenticated on your Mac. Verify by running:
   ```bash
   agy usage --json
@@ -52,7 +52,11 @@ A lightweight **Android Studio / IntelliJ Platform** plugin for macOS that track
    ```bash
    ./gradlew buildPlugin
    ```
-3. Install the generated archive from `build/distributions/antigravity-meter-1.0.0.zip` via **Settings → Plugins → ⚙️ → Install Plugin from Disk...**.
+3. Verify compatibility against recommended IntelliJ Platform IDEs:
+   ```bash
+   ./gradlew verifyPlugin
+   ```
+4. Install the generated archive from `build/distributions/antigravity-meter-1.0.0.zip` via **Settings → Plugins → ⚙️ → Install Plugin from Disk...**.
 
 ---
 
