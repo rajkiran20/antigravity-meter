@@ -37,9 +37,9 @@ A lightweight **IntelliJ IDEA / Android Studio** plugin for macOS that tracks yo
 ### Option 1: Install from Release ZIP (Recommended)
 
 1. Download the latest `antigravity-meter-1.0.0.zip` from the **Releases** page.
-2. Open Android Studio and go to **Settings → Plugins**.
+2. Open **IntelliJ IDEA** or **Android Studio** and go to **Settings → Plugins**.
 3. Click the **⚙️ (gear icon)** → **Install Plugin from Disk...**
-4. Select the downloaded `.zip` file and restart Android Studio.
+4. Select the downloaded `.zip` file and restart the IDE.
 
 ### Option 2: Build from Source
 
@@ -48,13 +48,13 @@ A lightweight **IntelliJ IDEA / Android Studio** plugin for macOS that tracks yo
    git clone https://github.com/rajkiran20/antigravity-meter.git
    cd antigravity-meter
    ```
-2. Build the plugin distribution ZIP (requires JDK 21):
+2. Build the plugin distribution ZIP (requires JDK 21 and Gradle 9.x):
    ```bash
-   ./gradlew buildPlugin
+   gradle buildPlugin
    ```
 3. Verify compatibility against recommended IntelliJ Platform IDEs:
    ```bash
-   ./gradlew verifyPlugin
+   gradle verifyPlugin
    ```
 4. Install the generated archive from `build/distributions/antigravity-meter-1.0.0.zip` via **Settings → Plugins → ⚙️ → Install Plugin from Disk...**.
 
@@ -62,7 +62,7 @@ A lightweight **IntelliJ IDEA / Android Studio** plugin for macOS that tracks yo
 
 ## Usage
 
-1. **Check Quotas:** Look for the **Antigravity icon** in the bottom-right status bar of Android Studio.
+1. **Check Quotas:** Look for the **Antigravity icon** in the bottom-right status bar of IntelliJ IDEA or Android Studio.
     - **Hover** over the icon for a quick text summary of all 4 quotas and IST reset times.
     - **Click** the icon to open the quota popup and automatically fetch fresh usage data.
 2. **Manual Refresh:** Click the **↻ (Refresh)** icon in the top-right corner of the popup (or run **Find Action `⌘⇧A` → Refresh Antigravity Quota**).
